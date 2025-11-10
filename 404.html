@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - ページが見つかりません | 炎蔵 ENZŌ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: #0a0a0a;
+            color: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .error-container {
+            max-width: 600px;
+        }
+
+        .logo {
+            margin-bottom: 2rem;
+        }
+
+        .logo-kanji {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #d4af37;
+            letter-spacing: 0.2em;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-en {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #999;
+            letter-spacing: 0.3em;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 900;
+            color: #d4af37;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #e5e5e5;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .btn-home {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(135deg, #e5c048 0%, #d4af37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="logo">
+            <span class="logo-kanji">炎蔵</span>
+            <span class="logo-en">ENZŌ</span>
+        </div>
+        <div class="error-code">404</div>
+        <h1>ページが見つかりません</h1>
+        <p>
+            お探しのページは移動または削除された可能性があります。<br>
+            URLをご確認いただくか、トップページからお探しください。
+        </p>
+        <a href="/" class="btn-home">トップページへ戻る</a>
+    </div>
+</body>
+</html>

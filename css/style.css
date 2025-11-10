@@ -1,0 +1,1074 @@
+/* ========================================
+   Reset & Base Styles
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #e5e5e5;
+    background-color: #0a0a0a;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -ms-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ========================================
+   Loading Screen
+   ======================================== */
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loading.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #d4af37;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2em;
+}
+
+.loading-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #e5e5e5;
+    letter-spacing: 0.5em;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+#header.scrolled {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #d4af37;
+    letter-spacing: 0.1em;
+}
+
+.logo-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: #e5e5e5;
+    letter-spacing: 0.3em;
+    margin-top: -0.3rem;
+}
+
+/* Navigation */
+.nav-list {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-list li a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: #e5e5e5;
+    position: relative;
+}
+
+.nav-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #d4af37;
+    transition: width 0.3s ease;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
+}
+
+.nav-reserve {
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+    border-radius: 30px;
+    color: #0a0a0a !important;
+    font-weight: 700;
+}
+
+.nav-reserve:hover {
+    background: linear-gradient(135deg, #e5c048 0%, #d4af37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.nav-reserve::after {
+    display: none;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: #d4af37;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    transition: right 0.4s ease;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-nav ul {
+    text-align: center;
+}
+
+.mobile-nav ul li {
+    margin: 2rem 0;
+}
+
+.mobile-nav ul li a {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: #e5e5e5;
+}
+
+/* ========================================
+   Main Visual
+   ======================================== */
+.main-visual {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.mv-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.mv-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mv-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.mv-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.3) 0%,
+        rgba(10, 10, 10, 0.6) 100%
+    );
+}
+
+.mv-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.mv-title-main {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #d4af37;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.mv-title-sub {
+    display: block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #e5e5e5;
+    letter-spacing: 0.3em;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: #e5e5e5;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(
+        to bottom,
+        rgba(212, 175, 55, 0) 0%,
+        rgba(212, 175, 55, 1) 50%,
+        rgba(212, 175, 55, 0) 100%
+    );
+    animation: scroll-animation 2s ease-in-out infinite;
+}
+
+@keyframes scroll-animation {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateY(-10px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(10px);
+    }
+}
+
+/* ========================================
+   Container & Section
+   ======================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 120px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.title-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #d4af37;
+}
+
+.title-ja {
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: #999;
+}
+
+/* ========================================
+   Concept Section
+   ======================================== */
+.concept {
+    background: #0a0a0a;
+}
+
+.concept-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.concept-text {
+    padding: 2rem;
+}
+
+.concept-catchphrase {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #d4af37;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+}
+
+.concept-description {
+    font-size: 1.125rem;
+    line-height: 2;
+    color: #ccc;
+}
+
+.concept-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.concept-image img {
+    width: 100%;
+    height: 600px;
+    object-fit: contain;
+    object-position: center;
+    background: #0a0a0a;
+    transition: transform 0.6s ease;
+}
+
+.concept-image:hover img {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   Menu Section
+   ======================================== */
+.menu {
+    background: #111;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.menu-item {
+    background: #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+.menu-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #1a1a1a;
+    transition: transform 0.5s ease;
+}
+
+.menu-item:hover .menu-image img {
+    transform: scale(1.1);
+}
+
+.menu-info {
+    padding: 2rem;
+}
+
+.menu-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e5e5e5;
+    margin-bottom: 0.5rem;
+}
+
+.menu-description {
+    font-size: 0.875rem;
+    color: #999;
+    margin-bottom: 1rem;
+}
+
+.menu-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #d4af37;
+}
+
+.menu-unit {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #999;
+}
+
+/* Course Menu Item */
+.menu-item-course {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    border: 2px solid #d4af37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-info-course {
+    text-align: center;
+}
+
+.btn-course {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.875rem 2.5rem;
+    background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+    color: #0a0a0a;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-course:hover {
+    background: linear-gradient(135deg, #e5c048 0%, #d4af37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ========================================
+   About Section
+   ======================================== */
+.about {
+    background: #0a0a0a;
+}
+
+.about-items {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+}
+
+.about-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-item-reverse {
+    direction: rtl;
+}
+
+.about-item-reverse > * {
+    direction: ltr;
+}
+
+.about-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    object-position: center;
+    background: #0a0a0a;
+    transition: transform 0.6s ease;
+}
+
+.about-item:hover .about-image img {
+    transform: scale(1.05);
+}
+
+.about-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #d4af37;
+    margin-bottom: 1.5rem;
+}
+
+.about-text {
+    font-size: 1rem;
+    line-height: 2;
+    color: #ccc;
+}
+
+/* ========================================
+   Owner Section
+   ======================================== */
+.owner {
+    background: #111;
+    padding: 120px 0;
+}
+
+.owner-content {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.owner-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.owner-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.owner-role {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+}
+
+.owner-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #d4af37;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.owner-name-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #999;
+    letter-spacing: 0.15em;
+}
+
+.owner-text {
+    font-size: 1rem;
+    line-height: 2;
+    color: #ccc;
+}
+
+/* ========================================
+   Interior Section
+   ======================================== */
+.interior {
+    background: #0a0a0a;
+}
+
+.interior-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.interior-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.interior-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    object-position: center;
+    background: #0a0a0a;
+    transition: transform 0.6s ease;
+}
+
+.interior-item:hover img {
+    transform: scale(1.1);
+}
+
+.interior-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0) 100%);
+    color: #e5e5e5;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ========================================
+   Access Section
+   ======================================== */
+.access {
+    background: #111;
+}
+
+.access-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+}
+
+.access-map {
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.access-map iframe {
+    filter: grayscale(0.7) contrast(1.1);
+}
+
+.info-item {
+    margin-bottom: 2rem;
+}
+
+.info-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #d4af37;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+}
+
+.info-text {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.tel-link {
+    color: #d4af37;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.tel-link:hover {
+    color: #e5c048;
+}
+
+/* ========================================
+   Reserve Section
+   ======================================== */
+.reserve {
+    background: #0a0a0a;
+}
+
+.reserve-text {
+    text-align: center;
+    font-size: 1.125rem;
+    color: #ccc;
+    margin-bottom: 60px;
+}
+
+.reserve-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.reserve-method {
+    background: #1a1a1a;
+    padding: 3rem 2rem;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid #222;
+    transition: all 0.3s ease;
+}
+
+.reserve-method:hover {
+    border-color: #d4af37;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+}
+
+.method-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.method-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e5e5e5;
+    margin-bottom: 1rem;
+}
+
+.method-text {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 1.5rem;
+}
+
+.method-link {
+    color: #d4af37;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.btn-reserve {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.875rem 2.5rem;
+    background: linear-gradient(135deg, #d4af37 0%, #c9a227 100%);
+    color: #0a0a0a;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.btn-reserve:hover {
+    background: linear-gradient(135deg, #e5c048 0%, #d4af37 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    background: #000;
+    padding: 60px 0 30px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #222;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo .logo-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #d4af37;
+    letter-spacing: 0.1em;
+}
+
+.footer-logo .logo-en {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: #e5e5e5;
+    letter-spacing: 0.3em;
+    margin-top: -0.3rem;
+}
+
+.footer-info {
+    text-align: right;
+}
+
+.footer-address,
+.footer-tel {
+    font-size: 0.875rem;
+    color: #999;
+    margin-bottom: 0.5rem;
+}
+
+.footer-tel a {
+    color: #d4af37;
+}
+
+.footer-sns {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
+
+.sns-link {
+    font-size: 0.875rem;
+    color: #999;
+    transition: color 0.3s ease;
+}
+
+.sns-link:hover {
+    color: #d4af37;
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    color: #666;
+    letter-spacing: 0.1em;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    .concept-content,
+    .about-item,
+    .owner-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-item-reverse {
+        direction: ltr;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .access-content {
+        grid-template-columns: 1fr;
+    }
+
+    .reserve-methods {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .interior-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .mv-title-main {
+        font-size: 3rem;
+    }
+
+    .mv-title-sub {
+        font-size: 1rem;
+    }
+
+    .title-en {
+        font-size: 2rem;
+    }
+
+    .section-header {
+        margin-bottom: 50px;
+    }
+
+    .concept-catchphrase {
+        font-size: 2rem;
+    }
+
+    .concept-description {
+        font-size: 1rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-title {
+        font-size: 1.5rem;
+    }
+
+    .owner-name {
+        font-size: 2rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .footer-info {
+        text-align: left;
+    }
+
+    .footer-sns {
+        justify-content: flex-start;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .loading-kanji {
+        font-size: 3rem;
+    }
+
+    .mv-title-main {
+        font-size: 2.5rem;
+    }
+
+    .mv-title-sub {
+        font-size: 0.875rem;
+    }
+
+    .title-en {
+        font-size: 1.75rem;
+    }
+
+    .concept-catchphrase {
+        font-size: 1.75rem;
+    }
+}
+
+/* Utility Classes */
+.sp-only {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .sp-only {
+        display: inline;
+    }
+}
